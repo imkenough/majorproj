@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+env/
+bin/
+lib/
+develop-eggs/
+dist/
+eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data - Ignore all raw, processed, and split data files
+data/raw/
+data/processed/
+data/splits/
+*.csv
+*.pcap
+
+# Models - Ignore trained weights and scalers
+saved_models/
+*.h5
+*.weights.h5
+*.joblib
+*.json
+
+# Results - Ignore generated plots and metrics
+results/figures/
+results/shap_plots/
+results/attention_maps/
+results/metrics_summary.csv
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Project specific
+@error.txt
+config.yaml.bak
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System
+.DS_Store
+Thumbs.db

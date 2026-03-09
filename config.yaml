@@ -1,0 +1,66 @@
+adversarial:
+  adversarial_ratio: 0.3
+  epsilon: 0.01
+  retrain_epochs: 20
+data:
+  processed:
+    cicids: data/processed/cicids_cleaned.csv
+    unsw: data/processed/unsw_cleaned.csv
+  raw:
+    cicids: data/raw/cicids2017/
+    unsw: data/raw/unsw_nb15/
+  splits:
+    test_known: data/splits/test_known_attacks.csv
+    test_zeroday: data/splits/test_zeroday_attacks.csv
+    train: data/splits/train_known_attacks.csv
+preprocessing:
+  benign_label: BENIGN
+  drop_duplicates: true
+  handle_inf: true
+  handle_missing: drop
+  label_column: Label
+  scaler: minmax
+results:
+  attention_dir: results/attention_maps/
+  figures_dir: results/figures/
+  metrics_csv: results/metrics_summary.csv
+  shap_dir: results/shap_plots/
+training:
+  batch_size: 512
+  checkpoint_dir: saved_models/
+  early_stopping_patience: 5
+  epochs: 50
+  learning_rate: 0.001
+  loss: mse
+  optimizer: adam
+transformer_ae:
+  dropout_rate: 0.1
+  embed_dim: 64
+  ff_dim: 128
+  input_dim: 78
+  latent_dim: 32
+  num_heads: 4
+  num_transformer_blocks: 2
+  reconstruction_threshold: 0.0635501816868782
+xai:
+  shap_background_samples: 100
+  shap_explain_samples: 200
+  top_features: 15
+zeroday_split:
+  cicids_holdout_families:
+  - Infiltration
+  - Bot
+  - Web Attack XSS
+  - Web Attack Brute Force
+  - Web Attack Sql Injection
+  cicids_known_families:
+  - DoS Hulk
+  - PortScan
+  - DDoS
+  - DoS GoldenEye
+  - FTP-Patator
+  - SSH-Patator
+  - DoS slowloris
+  - DoS Slowhttptest
+  - Heartbleed
+  train_ratio: 0.8
