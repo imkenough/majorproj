@@ -28,10 +28,10 @@ def run_phase2():
     
     # 4. Handle subset for CPU training
     if len(tf.config.list_physical_devices('GPU')) == 0:
-        print("No GPU detected, using subset of 50,000 for training speed.")
-        X_train = X_train[:500000] # Use more for training but fewer epochs
-        trainer.epochs = 2 # Very few epochs for demo
-        X_train = X_train[:50000] # Actually use less for speed
+        print("No GPU detected, using subset of 100,000 for better convergence.")
+        X_train = X_train[:500000] 
+        trainer.epochs = 10 # Increased from 2
+        X_train = X_train[:100000] # Increased from 50,000
     
     # Use 10% for validation
     val_split = 0.1

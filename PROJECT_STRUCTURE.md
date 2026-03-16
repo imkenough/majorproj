@@ -1,4 +1,5 @@
-# Zero-Day Attack Detection — Major Project
+- Zero-Day Attack Detection — Major Project
+
 ## "Generalizable Zero-Day Detection via Transformer Autoencoder with XAI & Adversarial Robustness"
 
 ---
@@ -104,31 +105,34 @@ zero_day_major/
 
 ## 🗺️ What Each Phase Builds
 
-| Phase | Notebooks | Src Modules | Output |
-|-------|-----------|-------------|--------|
-| 1 — Data & Zero-Day Split | 01, 02 | data/ | splits/ folder |
-| 2 — Transformer Model | 04 | models/transformer/ | saved_models/ |
-| 3 — Baseline Comparison | 03, 07 | models/baseline/ | results/metrics |
-| 4 — XAI | 05 | xai/ | shap_plots/, attention_maps/ |
-| 5 — Adversarial | 06 | training/adversarial.py | robustness metrics |
-| 6 — Dashboard | — | dashboard/ | Live Gradio app |
-| 7 — Paper | — | paper/ | IEEE draft |
+| Phase                     | Notebooks | Src Modules             | Output                       |
+| ------------------------- | --------- | ----------------------- | ---------------------------- |
+| 1 — Data & Zero-Day Split | 01, 02    | data/                   | splits/ folder               |
+| 2 — Transformer Model     | 04        | models/transformer/     | saved_models/                |
+| 3 — Baseline Comparison   | 03, 07    | models/baseline/        | results/metrics              |
+| 4 — XAI                   | 05        | xai/                    | shap_plots/, attention_maps/ |
+| 5 — Adversarial           | 06        | training/adversarial.py | robustness metrics           |
+| 6 — Dashboard             | —         | dashboard/              | Live Gradio app              |
+| 7 — Paper                 | —         | paper/                  | IEEE draft                   |
 
 ---
 
 ## ⭐ Key Design Decisions
 
 ### Why Transformer Autoencoder?
+
 - Self-attention captures **non-sequential** feature correlations in network flows
 - Reconstruction error = anomaly score (unsupervised → generalizes to unseen attacks)
 - Attention weights are naturally interpretable (free XAI)
 
 ### Why split by attack FAMILY not randomly?
+
 - Random split = data leakage (model sees same attack type in train + test)
 - Family split = true zero-day: model trained on DoS/DDoS, tested on Infiltration/Botnet
 - This is the honest evaluation that makes the paper publishable
 
 ### Why two datasets?
+
 - CICIDS 2017: 15 attack types, realistic traffic, widely cited
 - UNSW-NB15: Different network environment, different attack mix
 - Cross-dataset testing proves generalization (not just memorization)

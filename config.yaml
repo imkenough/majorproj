@@ -41,7 +41,7 @@ transformer_ae:
   latent_dim: 32
   num_heads: 4
   num_transformer_blocks: 2
-  reconstruction_threshold: 0.0635501816868782
+  reconstruction_threshold: 0.0007
 xai:
   shap_background_samples: 100
   shap_explain_samples: 200
